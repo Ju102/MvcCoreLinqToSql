@@ -1,0 +1,27 @@
+﻿@model List<Empleado>
+
+<div class="container text-center">
+    <h1>Lista de Empleados</h1>
+
+    <table class="table table-active table-dark table-bordered w-50 text-center ms-auto me-auto mt-3">
+        <thead>
+            <tr>
+                <th>ID Empleado</th>
+                <th>Apellido</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach(Empleado empleado in Model)
+            {
+                <tr>
+                    <td>@empleado.IdEmpleado</td>
+                    <td>@empleado.Apellido</td>
+                    <td>
+                        <a class="btn btn-primary" asp-controller="Empleados" asp-action="Details" asp-route-id="@empleado.IdEmpleado">Detalles</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

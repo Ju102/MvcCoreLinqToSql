@@ -1,0 +1,26 @@
+﻿@model Empleado
+
+<div class="container text-center">
+    <h1>Detalles</h1>
+
+    <table class="table table-active table-dark table-bordered w-50 text-center ms-auto me-auto mt-3">
+        <thead>
+            <tr>
+                <th>Apellido</th>
+                <th>Oficio</th>
+                <th>Salario</th>
+                <th>Departamento</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>@Model.Apellido</td>
+                <td>@Model.Oficio</td>
+                <td>@Model.Salario €</td>
+                <td>@Model.IdDepartamento</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a class="btn btn-primary" asp-controller="Empleados" asp-action="Index">Volver</a>
+</div>
