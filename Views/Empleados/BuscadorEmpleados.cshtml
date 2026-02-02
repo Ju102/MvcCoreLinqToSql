@@ -1,0 +1,46 @@
+﻿@model List<Empleado>
+
+<div class="container">
+    <h1 class="text-center">Buscador de Empleados</h1>
+
+    <form class="p-4 bg-secondary rounded-4 w-50" method="post">
+        <label class="form-labelead fw-bold">Oficio</label>
+        <input class="form-control" type="text" name="oficio" />
+
+        <label class="form-label fw-bold">Salario</label>
+        <input class="form-control" type="text" name="salario" />
+        <button class="d-flex btn btn-success ms-auto me-auto mt-4">Buscar</button>
+    </form>
+    <hr />
+    @if (Model != null)
+    {
+        <table class="table table-dark table-bordered table-hover text-center">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Apellido</th>
+                    <th>Oficio</th>
+                    <th>Salario</th>
+                    <th>ID Depart.</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (Empleado emp in Model)
+                {
+                    <tr>
+                        <td>@emp.IdEmpleado</td>
+                        <td>@emp.Apellido</td>
+                        <td>@emp.Oficio</td>
+                        <td>@emp.Salario €</td>
+                        <td>@emp.IdDepartamento</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    @if (ViewData["mensaje"] != null) {
+        <div class="bg-warning-subtle text-warning rounded-3 border-1 py-3 fw-bold align-content-around w-50">
+            <p class="text-center ps-auto pe-auto">@ViewData["mensaje"]</p>
+        </div>
+    }
+</div>

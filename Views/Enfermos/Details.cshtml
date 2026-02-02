@@ -1,0 +1,31 @@
+﻿@model Enfermo
+
+<div class="container text-center">
+    <h1>Detalles</h1>
+
+    @if (Model != null) {
+        <table class="table table-dark table-bordered table-hover ms-auto me-auto mt-4 w-75">
+            <thead>
+                <tr>
+                    <th>Nº Inscripción</th>
+                    <th>Apellido</th>
+                    <th>Dirección</th>
+                    <th>Fecha de Nacimiento</th>
+                    <th>Género</th>
+                    <th>Nº Seguridad Social</th>
+                </tr>
+            </thead>
+            <tbody>
+                    <tr>
+                        <td>@Model.Inscripcion</td>
+                        <td>@Model.Apellido</td>
+                        <td>@Model.Direccion</td>
+                        <td>@Model.FechaNacimiento.ToShortDateString()</td>
+                        <td>@(Model.Sexo == "M" ? "Masculino" : "Femenino")</td>
+                        <td>@Model.NumeroSS</td>
+                    </tr>
+            </tbody>
+        </table>
+    }
+    <a class="btn btn-success" asp-controller="Enfermos" asp-action="Index">Volver</a>
+</div>

@@ -1,0 +1,61 @@
+﻿@model ResumenEmpleados
+
+@{
+    // List<string> oficiosList = (List<string>)ViewData["oficios"];
+    List<string> oficiosList = ViewData["oficios"] as List<string>; // solo funciona en .NET Core
+}
+
+<div class="container p-3 bg-secondary-subtle rounded-3">
+    <h1>Datos de Oficio</h1>
+
+    <form method="post">
+        <label class="form-label">Seleccionar oficio: </label>
+        <select class="form-select" name="oficio">
+            <option value="">Seleccione un oficio</option>
+            @foreach(string oficio in oficiosList)
+                {
+                    <option value="@oficio">@oficio</option>
+                }
+            </select>
+        <button class="d-flex mt-4 ms-auto me-auto btn btn-primary">Buscar</button>
+    </form>
+
+    @if (Model != null)
+    {
+        <hr />
+        <h4>Resultados de búsqueda: </h4>
+        <p>Nº Empleados: @Model.NumeroPersonas</p>
+        <p>Media Salarial: @Model.MediaSalarial €</p>
+        <p>Máximo Salarial: @Model.MaximoSalarial €</p>
+
+
+        @if (Model.Empleados != null)
+        {
+            <h5 class="text-center my-4">Lista de Empleados</h5>
+            <table class="table table-primary table table-hover text-center">
+                <thead>
+                    <tr>
+                        <th>Apellido</th>
+                        <th>Oficio</th>
+                        <th>Salario</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (Empleado empleado in Model.Empleados)
+                    {
+                        <tr>
+                            <td>@empleado.Apellido</td>
+                            <td>@empleado.Oficio</td>
+                            <td>@empleado.Salario €</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        } else
+        {
+            <div class="bg-warning-subtle text-warning rounded-3 pt-3 pb-1 align-content-around text-center">
+                <p>No existen empleados para la búsqueda dada.</p>
+            </div>
+        }
+    }
+</div>
